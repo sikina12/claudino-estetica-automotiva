@@ -41,10 +41,10 @@ header {
 
 header .container {
     height: 90px;
-
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 30px;
 }
 
 .logo img {
@@ -61,7 +61,7 @@ nav {
 nav ul {
     display: flex;
     list-style: none;
-    gap: 45px;
+    gap: 30px;
 }
 
 nav a {
