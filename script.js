@@ -456,3 +456,73 @@ ${mensagem}`;
         window.open(linkWhatsApp, "_blank");
     });
 }
+
+
+/* =========================
+   CARROSSEL DE PINTURA
+========================= */
+const imagemCarrossel = document.getElementById("imagem-carrossel");
+const botaoAnterior = document.querySelector(".anterior");
+const botaoProximo = document.querySelector(".proximo");
+const indicadores = document.querySelector(".indicadores");
+
+if (imagemCarrossel && botaoAnterior && botaoProximo && indicadores) {
+
+    const imagensPintura = [
+        "img/pintura-04.jpg",
+        "img/pintura-05.jpg"
+    ];
+
+    let indiceAtual = 0;
+
+    // Cria os indicadores
+    indicadores.innerHTML = "";
+
+    imagensPintura.forEach((imagem, indice) => {
+        const ponto = document.createElement("span");
+
+        if (indice === 0) {
+            ponto.classList.add("ativo");
+        }
+
+        ponto.addEventListener("click", () => {
+            indiceAtual = indice;
+            atualizarCarrossel();
+        });
+
+        indicadores.appendChild(ponto);
+    });
+
+    // Atualiza a imagem e os indicadores
+    function atualizarCarrossel() {
+        imagemCarrossel.src = imagensPintura[indiceAtual];
+
+        imagemCarrossel.alt = indiceAtual === 0
+            ? "Antes da pintura automotiva"
+            : "Depois da pintura automotiva";
+
+        const pontos = indicadores.querySelectorAll("span");
+
+        pontos.forEach((ponto, indice) => {
+            ponto.classList.toggle("ativo", indice === indiceAtual);
+        });
+    }
+
+    // Voltar para a imagem anterior
+    botaoAnterior.addEventListener("click", () => {
+        indiceAtual = (indiceAtual - 1 + imagensPintura.length)
+            % imagensPintura.length;
+
+        atualizarCarrossel();
+    });
+
+    // Avançar para a próxima imagem
+    botaoProximo.addEventListener("click", () => {
+        indiceAtual = (indiceAtual + 1) % imagensPintura.length;
+
+        atualizarCarrossel();
+    });
+
+    // Carrega a primeira imagem
+    atualizarCarrossel();
+}

@@ -252,3 +252,149 @@ nav a:hover {
         height: 300px;
     }
 }
+
+
+/* =========================
+   ANTES E DEPOIS
+========================= */
+
+.antes-depois {
+    padding: 100px 0;
+    background: #111;
+    text-align: center;
+}
+
+.antes-depois h2 {
+    font-size: 40px;
+    margin-bottom: 10px;
+}
+
+.antes-depois h2 span {
+    color: #0095ff;
+}
+
+.antes-depois > .container > p {
+    color: #cfcfcf;
+    margin-bottom: 40px;
+}
+
+/* CARROSSEL */
+
+.carrossel {
+    width: 90%;
+    max-width: 900px;
+    height: 500px;
+    margin: auto;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    border-radius: 20px;
+    background: #1d1d1d;
+}
+
+.carrossel img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+/* ESCONDE AS OUTRAS IMAGENS */
+
+.carrossel img:not(#imagem-carrossel) {
+    display: none;
+}
+
+/* BOTÕES DO CARROSSEL */
+
+.anterior,
+.proximo {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 50px;
+    height: 50px;
+    border: none;
+    border-radius: 50%;
+    background: #0095ff;
+    color: #fff;
+    font-size: 25px;
+    cursor: pointer;
+    z-index: 5;
+    transition: 0.3s;
+}
+
+.anterior {
+    left: 20px;
+}
+
+.proximo {
+    right: 20px;
+}
+
+.anterior:hover,
+.proximo:hover {
+    transform: translateY(-50%) scale(1.1);
+    box-shadow: 0 0 20px #0095ff;
+}
+
+/* INDICADORES */
+
+.indicadores {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.indicadores span {
+    width: 10px;
+    height: 10px;
+    background: #555;
+    border-radius: 50%;
+    transition: 0.3s;
+}
+
+.indicadores .ativo {
+    background: #0095ff;
+    width: 25px;
+    border-radius: 10px;
+}
+
+/* RESPONSIVO */
+
+@media (max-width: 900px) {
+    .carrossel {
+        height: 400px;
+    }
+}
+
+/* CELULAR */
+
+@media (max-width: 500px) {
+    .carrossel {
+        width: 100%;
+        height: 280px;
+    }
+
+    .anterior,
+    .proximo {
+        width: 40px;
+        height: 40px;
+        font-size: 20px;
+    }
+
+    .anterior {
+        left: 10px;
+    }
+
+    .proximo {
+        right: 10px;
+    }
+
+    .antes-depois h2 {
+        font-size: 32px;
+    }
+}
