@@ -102,11 +102,17 @@ if (slider && slides.length > 0 && prev && next) {
 }
 
 // CARROSSEL DA FUNILARIA
+const imagemFunilaria = document.querySelector("#imagem-carrossel-funilaria");
+const botaoAnteriorFunilaria = document.querySelector(".anterior-funilaria");
+const botaoProximoFunilaria = document.querySelector(".proximo-funilaria");
+const indicadoresFunilaria = document.querySelector(".indicadores-funilaria");
 
-const imagemFunilaria = document.querySelector("#imagem-carrossel");
-
-if (imagemFunilaria) {
-
+if (
+    imagemFunilaria &&
+    botaoAnteriorFunilaria &&
+    botaoProximoFunilaria &&
+    indicadoresFunilaria
+) {
     const imagensFunilaria = [
         "img/funilaria_antes.jpeg",
         "img/funilaria_depois.jpeg"
@@ -114,57 +120,44 @@ if (imagemFunilaria) {
 
     let indiceFunilaria = 0;
 
+    indicadoresFunilaria.innerHTML = "";
 
-    function atualizarFunilaria() {
+    imagensFunilaria.forEach((imagem, indice) => {
+        const indicador = document.createElement("span");
 
-        imagemFunilaria.src = imagensFunilaria[indiceFunilaria];
+        indicador.classList.toggle("ativo", indice === 0);
 
-        const indicadores = document.querySelectorAll(".indicadores span");
-
-        indicadores.forEach((indicador, i) => {
-
-            indicador.classList.remove("ativo");
-
-            if (i === indiceFunilaria) {
-
-                indicador.classList.add("ativo");
-
-            }
-
+        indicador.addEventListener("click", () => {
+            indiceFunilaria = indice;
+            atualizarFunilaria();
         });
 
+        indicadoresFunilaria.appendChild(indicador);
+    });
+
+    function atualizarFunilaria() {
+        imagemFunilaria.src = imagensFunilaria[indiceFunilaria];
+
+        indicadoresFunilaria.querySelectorAll("span").forEach((indicador, indice) => {
+            indicador.classList.toggle("ativo", indice === indiceFunilaria);
+        });
     }
 
-
-    function proximo() {
-
-        indiceFunilaria++;
-
-        if (indiceFunilaria >= imagensFunilaria.length) {
-
-            indiceFunilaria = 0;
-
-        }
+    botaoAnteriorFunilaria.addEventListener("click", () => {
+        indiceFunilaria =
+            (indiceFunilaria - 1 + imagensFunilaria.length) % imagensFunilaria.length;
 
         atualizarFunilaria();
+    });
 
-    }
-
-
-    function anterior() {
-
-        indiceFunilaria--;
-
-        if (indiceFunilaria < 0) {
-
-            indiceFunilaria = imagensFunilaria.length - 1;
-
-        }
+    botaoProximoFunilaria.addEventListener("click", () => {
+        indiceFunilaria =
+            (indiceFunilaria + 1) % imagensFunilaria.length;
 
         atualizarFunilaria();
+    });
 
-    }
-
+    atualizarFunilaria();
 }
 
 
@@ -458,71 +451,68 @@ ${mensagem}`;
 }
 
 
+
 /* =========================
    CARROSSEL DE PINTURA
 ========================= */
-const imagemCarrossel = document.getElementById("imagem-carrossel");
-const botaoAnterior = document.querySelector(".anterior");
-const botaoProximo = document.querySelector(".proximo");
-const indicadores = document.querySelector(".indicadores");
 
-if (imagemCarrossel && botaoAnterior && botaoProximo && indicadores) {
+const imagemCarrosselPintura = document.getElementById("imagem-carrossel");
+const botaoAnteriorPintura = document.querySelector(".carrossel .anterior");
+const botaoProximoPintura = document.querySelector(".carrossel .proximo");
+const indicadoresPintura = document.querySelector(".indicadores");
 
+if (
+    imagemCarrosselPintura &&
+    botaoAnteriorPintura &&
+    botaoProximoPintura &&
+    indicadoresPintura
+) {
     const imagensPintura = [
         "img/pintura-04.jpg",
         "img/pintura-05.jpg"
     ];
 
-    let indiceAtual = 0;
+    let indicePintura = 0;
 
-    // Cria os indicadores
-    indicadores.innerHTML = "";
+    indicadoresPintura.innerHTML = "";
 
     imagensPintura.forEach((imagem, indice) => {
         const ponto = document.createElement("span");
 
-        if (indice === 0) {
-            ponto.classList.add("ativo");
-        }
+        ponto.classList.toggle("ativo", indice === 0);
 
         ponto.addEventListener("click", () => {
-            indiceAtual = indice;
-            atualizarCarrossel();
+            indicePintura = indice;
+            atualizarPintura();
         });
 
-        indicadores.appendChild(ponto);
+        indicadoresPintura.appendChild(ponto);
     });
 
-    // Atualiza a imagem e os indicadores
-    function atualizarCarrossel() {
-        imagemCarrossel.src = imagensPintura[indiceAtual];
+    function atualizarPintura() {
+        imagemCarrosselPintura.src = imagensPintura[indicePintura];
 
-        imagemCarrossel.alt = indiceAtual === 0
+        imagemCarrosselPintura.alt = indicePintura === 0
             ? "Antes da pintura automotiva"
             : "Depois da pintura automotiva";
 
-        const pontos = indicadores.querySelectorAll("span");
-
-        pontos.forEach((ponto, indice) => {
-            ponto.classList.toggle("ativo", indice === indiceAtual);
+        indicadoresPintura.querySelectorAll("span").forEach((ponto, indice) => {
+            ponto.classList.toggle("ativo", indice === indicePintura);
         });
     }
 
-    // Voltar para a imagem anterior
-    botaoAnterior.addEventListener("click", () => {
-        indiceAtual = (indiceAtual - 1 + imagensPintura.length)
-            % imagensPintura.length;
+    botaoAnteriorPintura.addEventListener("click", () => {
+        indicePintura =
+            (indicePintura - 1 + imagensPintura.length) % imagensPintura.length;
 
-        atualizarCarrossel();
+        atualizarPintura();
     });
 
-    // Avançar para a próxima imagem
-    botaoProximo.addEventListener("click", () => {
-        indiceAtual = (indiceAtual + 1) % imagensPintura.length;
+    botaoProximoPintura.addEventListener("click", () => {
+        indicePintura = (indicePintura + 1) % imagensPintura.length;
 
-        atualizarCarrossel();
+        atualizarPintura();
     });
 
-    // Carrega a primeira imagem
-    atualizarCarrossel();
+    atualizarPintura();
 }

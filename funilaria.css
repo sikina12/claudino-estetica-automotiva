@@ -175,7 +175,7 @@ nav a:hover {
 }
 
 /* =========================
-   BOTÃO
+   BOTÃO PRINCIPAL
 ========================= */
 
 .btn-primary {
@@ -285,7 +285,9 @@ nav a:hover {
     margin-bottom: 40px;
 }
 
-/* CARROSSEL */
+/* =========================
+   CARROSSEL
+========================= */
 
 .carrossel {
     width: 90%;
@@ -308,16 +310,17 @@ nav a:hover {
     display: block;
 }
 
-/* SEGUNDA IMAGEM */
+/* Não esconder a imagem do carrossel.
+   O JavaScript controla qual imagem aparece. */
 
-.carrossel img:not(#imagem-carrossel) {
-    display: none;
-}
-
-/* BOTÕES DO CARROSSEL */
+/* =========================
+   BOTÕES DO CARROSSEL
+========================= */
 
 .anterior,
-.proximo {
+.proximo,
+.anterior-funilaria,
+.proximo-funilaria {
     position: absolute;
     top: 50%;
     transform: translateY(-50%);
@@ -333,38 +336,48 @@ nav a:hover {
     transition: 0.3s;
 }
 
-.anterior {
+.anterior,
+.anterior-funilaria {
     left: 20px;
 }
 
-.proximo {
+.proximo,
+.proximo-funilaria {
     right: 20px;
 }
 
 .anterior:hover,
-.proximo:hover {
+.proximo:hover,
+.anterior-funilaria:hover,
+.proximo-funilaria:hover {
     transform: translateY(-50%) scale(1.1);
     box-shadow: 0 0 20px #0095ff;
 }
 
-/* INDICADORES */
+/* =========================
+   INDICADORES
+========================= */
 
-.indicadores {
+.indicadores,
+.indicadores-funilaria {
     display: flex;
     justify-content: center;
     gap: 10px;
     margin-top: 20px;
 }
 
-.indicadores span {
+.indicadores span,
+.indicadores-funilaria span {
     width: 10px;
     height: 10px;
     background: #555;
     border-radius: 50%;
     transition: 0.3s;
+    cursor: pointer;
 }
 
-.indicadores .ativo {
+.indicadores .ativo,
+.indicadores-funilaria .ativo {
     background: #0095ff;
     width: 25px;
     border-radius: 10px;
@@ -375,7 +388,6 @@ nav a:hover {
 ========================= */
 
 @media (max-width: 900px) {
-
     header .container {
         height: 80px;
     }
@@ -417,10 +429,11 @@ nav a:hover {
     }
 }
 
-/* CELULAR */
+/* =========================
+   CELULAR
+========================= */
 
 @media (max-width: 500px) {
-
     .btn-menu {
         padding: 10px 20px;
         font-size: 14px;
@@ -445,17 +458,21 @@ nav a:hover {
     }
 
     .anterior,
-    .proximo {
+    .proximo,
+    .anterior-funilaria,
+    .proximo-funilaria {
         width: 40px;
         height: 40px;
         font-size: 20px;
     }
 
-    .anterior {
+    .anterior,
+    .anterior-funilaria {
         left: 10px;
     }
 
-    .proximo {
+    .proximo,
+    .proximo-funilaria {
         right: 10px;
     }
 

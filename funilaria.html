@@ -9,7 +9,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
     <link rel="stylesheet" href="funilaria.css">
 </head>
-<body>
+<body data-pagina="funilaria">
 
     <header>
         <div class="container">
@@ -103,20 +103,21 @@
         <h2>Antes e Depois</h2>
         <p>Confira o resultado de um dos nossos trabalhos.</p>
 
-        <div class="carrossel">
+        
+<div class="carrossel carrossel-funilaria">
+    <button class="anterior-funilaria" type="button" aria-label="Imagem anterior">❮</button>
 
-            <button class="anterior" onclick="anterior()">❮</button>
+    <img
+        id="imagem-carrossel-funilaria"
+        src="img/funilaria_antes.jpeg"
+        alt="Antes e depois de funilaria"
+    >
 
-            <img id="imagem-carrossel" src="img/funilaria_antes.jpeg" alt="Antes e depois de funilaria">
-            
-            <button class="proximo" onclick="proximo()">❯</button>
+    <button class="proximo-funilaria" type="button" aria-label="Próxima imagem">❯</button>
+</div>
 
-        </div>
+<div class="indicadores-funilaria"></div>
 
-        <div class="indicadores">
-            <span class="ativo"></span>
-            <span></span>
-        </div>
 
     </div>
 </section>
