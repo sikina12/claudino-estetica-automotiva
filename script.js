@@ -7,7 +7,6 @@ const dots = document.querySelectorAll(".dot");
 let index = 0;
 let intervalo;
 
-
 // CARROSSEL PRINCIPAL
 
 if (slider && slides.length > 0 && prev && next) {
@@ -262,8 +261,6 @@ function abrirModal(indice) {
 
 }
 
-
-
 // PEGAR SOMENTE AS IMAGENS VISÍVEIS
 
 function obterImagensVisiveis() {
@@ -274,8 +271,6 @@ function obterImagensVisiveis() {
     });
 
 }
-
-
 
 // PRÓXIMA IMAGEM
 
