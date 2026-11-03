@@ -184,9 +184,7 @@ nav a:hover {
     gap: 20px;
 }
 
-/* AQUI ESTÁ A CORREÇÃO:
-   o HTML usa .card */
-
+/* CARDS DAS ETAPAS */
 .pintura-grid .card {
     background: #1d1d1d;
     padding: 30px;
