@@ -113,8 +113,8 @@ if (
     indicadoresFunilaria
 ) {
     const imagensFunilaria = [
-        "img/funilaria_antes.jpeg",
-        "img/funilaria_depois.jpeg"
+        "../img/funilaria_antes.jpeg",
+        "../img/funilaria_depois.jpeg"
     ];
 
     let indiceFunilaria = 0;
@@ -174,7 +174,6 @@ if (menuMobile && menuLista) {
 
     });
 
-
     const linksMenu = menuLista.querySelectorAll("a");
 
     linksMenu.forEach(link => {
@@ -214,11 +213,9 @@ if (filtros.length > 0 && itensGaleria.length > 0) {
 
             filtro.classList.add("ativo");
 
-
             itensGaleria.forEach(item => {
 
                 const categoriaItem = item.dataset.categoria;
-
 
                 if (categoria === "todos" || categoria === categoriaItem) {
 
@@ -463,8 +460,8 @@ if (
     indicadoresPintura
 ) {
     const imagensPintura = [
-        "img/pintura-04.jpg",
-        "img/pintura-05.jpg"
+        "../img/pintura-04.jpg",
+        "../img/pintura-05.jpg"
     ];
 
     let indicePintura = 0;
