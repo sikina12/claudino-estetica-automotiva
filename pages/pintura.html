@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pintura Automotiva - Oficina</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <link rel="stylesheet" href="../css/pintura.css" />
+  </head>
+  <body data-pagina="pintura">
+    <header>
+      <div class="container">
+        <a href="../index.html" class="logo">
+          <img src="../img/logo.png" alt="Logo Oficina" />
+        </a>
+        <nav>
+          <ul>
+            <li><a href="/index.html">Início</a></li>
+            <li><a href="index.html#sobre">Sobre</a></li>
+            <li><a href="index.html#servicos">Serviços</a></li>
+            <li><a href="index.html#contato">Contato</a></li>
+          </ul>
+        </nav>
+        <a href="/index.html" class="btn-menu">Voltar</a>
+      </div>
+    </header>
+
+    <section id="detalhe-servico">
+      <div class="container">
+        <a href="index.html#servicos" class="btn-voltar">
+          <i class="fas fa-arrow-left"></i> Voltar para serviços
+        </a>
+
+        <h1>Pintura <span>Automotiva</span></h1>
+        <p>
+          Realizamos serviços completos de pintura e repintura automotiva com
+          alto padrão de qualidade, garantindo acabamento igual ao de fábrica,
+          brilho duradouro e máxima precisão no acerto de cor.
+        </p>
+      </div>
+    </section>
+
+    <section id="pintura">
+      <div class="container">
+        <div class="pintura-img">
+          <img src="../img/pintura-04.jpg" alt="Pintura Automotiva em Estufa" />
+        </div>
+
+        <div class="pintura-texto">
+          <h2>Tecnologia e <span>Precisão</span></h2>
+          <p>
+            Nossa oficina conta com cabines de pintura pressurizadas e secagem
+            em estufa, impedindo a entrada de poeiras e impurezas durante a
+            aplicação. Utilizamos materiais premium que garantem durabilidade
+            contra raios UV e interpéries.
+          </p>
+
+          <ul class="pintura-lista">
+            <li>
+              <i class="fas fa-check-circle"></i> Acerto de cor computadorizado
+            </li>
+            <li>
+              <i class="fas fa-check-circle"></i> Cabine de pintura com estufa
+            </li>
+            <li>
+              <i class="fas fa-check-circle"></i> Tintas e vernizes de alta
+              resistência
+            </li>
+            <li>
+              <i class="fas fa-check-circle"></i> Repintura parcial ou total do
+              veículo
+            </li>
+          </ul>
+
+          <a
+            href="https://wa.me/5518998230998"
+            target="_blank"
+            class="btn-primary"
+            >Solicitar Orçamento no WhatsApp</a
+          >
+        </div>
+      </div>
+    </section>
+
+    <section class="pintura-etapas">
+      <div class="container">
+        <h2>Nosso Processo de Trabalho</h2>
+
+        <div class="pintura-grid">
+          <div class="card">
+            <i class="fas fa-spray-can"></i>
+            <h3>1. Preparação</h3>
+            <p>
+              Lixamento técnico, correção de imperfeições na lataria e
+              isolamento total das peças que não serão pintadas.
+            </p>
+          </div>
+
+          <div class="card">
+            <i class="fas fa-wind"></i>
+            <h3>2. Aplicação em Cabine</h3>
+            <p>
+              Aplicação da tinta e do verniz em ambiente pressurizado e livre de
+              poeira para um acabamento liso e uniforme.
+            </p>
+          </div>
+
+          <div class="card">
+            <i class="fas fa-gem"></i>
+            <h3>3. Secagem e Polimento</h3>
+            <p>
+              Secagem em estufa para rápida cura e polimento técnico final para
+              garantir o espelhamento da pintura.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contato">
+      <div class="container">
+        <h2>Quer renovar a pintura do seu carro?</h2>
+        <p>Entre em contato conosco e faça um orçamento sem compromisso.</p>
+        <a href="https://wa.me/SEUNUMERO" target="_blank" class="btn-primary"
+          >Falar com Especialista</a
+        >
+      </div>
+    </section>
+
+    <!-- ANTES E DEPOIS -->
+    <section class="antes-depois">
+      <div class="container">
+        <h2>Antes e <span>Depois</span></h2>
+
+        <p>Confira os resultados da pintura automotiva.</p>
+
+        <div class="carrossel">
+          <img
+            src="../img/pintura-04.jpg"
+            id="imagem-carrossel"
+            alt="Antes da pintura automotiva"
+          />
+
+          <button class="anterior" type="button" aria-label="Imagem anterior">
+            ❮
+          </button>
+
+          <button class="proximo" type="button" aria-label="Próxima imagem">
+            ❯
+          </button>
+        </div>
+
+        <div class="indicadores"></div>
+      </div>
+    </section>
+
+    <script src="../script/script.js"></script>
+  </body>
+</html>
